@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package streampulse.v1;
+
+option go_package = "github.com/LercZin/streampulse/internal/pb;pb";
+
+// EventService é a porta de entrada dos eventos: serviços internos publicam
+// aqui e o StreamPulse se encarrega de entregar aos clientes WebSocket.
+service EventService {
+  // Publica um evento em um tópico.
+  rpc Publish(PublishRequest) returns (PublishResponse);
+
+  // Publicação em lote via client streaming (ingestão de alto volume).
+  rpc PublishStream(stream PublishRequest) returns (PublishSummary);
+}
+
+message PublishRequest {
+  string topic = 1;   // ex: "pedidos.42", "cotacoes.PETR4"
+  string payload = 2; // JSON livre, repassado como está ao cliente
+}
+
+message PublishResponse {}
+
+message PublishSummary {
+  int64 received = 1; // total de eventos recebidos no stream
+}

@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: streampulse
+    static_configs:
+      # serviço rodando no host (go run ./cmd/server)
+      - targets: ["host.docker.internal:8080"]
